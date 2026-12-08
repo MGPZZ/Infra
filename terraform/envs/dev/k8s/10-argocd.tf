@@ -90,6 +90,8 @@ module "argocd_deploy" {
 
   krr_analyzer_image_repository = data.aws_ecr_repository.krr_analyzer.repository_url
 
+  route_via_backend_queue = var.route_via_backend_queue
+
   bank_jwt_secret_name = var.enable_bank_jwt_rotation ? var.bank_jwt_kubernetes_secret_name : var.bank_jwt_current_kubernetes_secret_name
 
   enable_krr_demo_seed = var.enable_krr_demo_seed

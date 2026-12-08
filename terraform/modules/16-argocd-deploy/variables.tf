@@ -68,3 +68,8 @@ variable "krr_demo_seed_image" {
   type        = string
   default     = ""
 }
+
+variable "route_via_backend_queue" {
+  type    = bool
+  default = false
+}

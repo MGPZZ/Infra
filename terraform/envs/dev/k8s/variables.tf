@@ -67,3 +67,9 @@ variable "krr_demo_seed_image" {
   type        = string
   default     = ""
 }
+
+variable "route_via_backend_queue" {
+  description = "Send Bank backend API traffic through the staged queue after verification."
+  type        = bool
+  default     = false
+}

@@ -70,3 +70,39 @@ module "nat_controller_ecr" {
 
 
 
+module "waiting_room_frontend_ecr" {
+  source               = "../modules/09-ecr"
+  repository_name      = "waiting-room-frontend"
+  image_tag_mutability = "MUTABLE"
+}
+
+module "waiting_room_admission_gateway_ecr" {
+  source               = "../modules/09-ecr"
+  repository_name      = "waiting-room-admission-gateway"
+  image_tag_mutability = "MUTABLE"
+}
+
+module "waiting_room_ticket_api_ecr" {
+  source               = "../modules/09-ecr"
+  repository_name      = "waiting-room-ticket-api"
+  image_tag_mutability = "MUTABLE"
+}
+
+module "waiting_room_admission_worker_ecr" {
+  source               = "../modules/09-ecr"
+  repository_name      = "waiting-room-admission-worker"
+  image_tag_mutability = "MUTABLE"
+}
+
+module "waiting_room_socket_ecr" {
+  source               = "../modules/09-ecr"
+  repository_name      = "waiting-room-socket"
+  image_tag_mutability = "MUTABLE"
+}
+
+module "backend_queue_ecr" {
+  source               = "../modules/09-ecr"
+  repository_name      = "backend-queue"
+  image_tag_mutability = "MUTABLE"
+}
+

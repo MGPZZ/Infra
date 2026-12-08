@@ -218,17 +218,17 @@ spec:
         components:
           backend: false
           frontend: true
+          routes: false
+        waitingRoom:
+          prepare: true
+        backendQueue:
+          enabled: ${var.route_via_backend_queue}
         secrets:
           existingSecret: ${var.bank_jwt_secret_name}
   destination:
     server: https://kubernetes.default.svc
     namespace: frontend
   ignoreDifferences:
-    - group: gateway.networking.k8s.io
-      kind: HTTPRoute
-      jsonPointers:
-        - /spec/rules/0/backendRefs/0/weight
-        - /spec/rules/0/backendRefs/1/weight
     - group: argoproj.io
       kind: Rollout
       name: mak-app-rollout
@@ -241,6 +241,52 @@ spec:
     syncOptions:
     - CreateNamespace=true
     - RespectIgnoreDifferences=true
+YAML
+}
+
+resource "kubectl_manifest" "route_author" {
+  depends_on    = [kubectl_manifest.frontend]
+  ignore_fields = ["spec.source.helm.parameters"]
+  wait          = true
+  yaml_body     = <<YAML
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: route-author
+  namespace: argocd
+  finalizers:
+  - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/MGPZZ/GitOps.git
+    targetRevision: test_alb
+    path: charts/app
+    helm:
+      values: |
+        components:
+          backend: false
+          frontend: false
+          routes: true
+        waitingRoom:
+          prepare: true
+          enabled: false
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: frontend
+  ignoreDifferences:
+    - group: gateway.networking.k8s.io
+      kind: HTTPRoute
+      jqPathExpressions:
+        - '.spec.rules[].backendRefs[] | select(.name == "mak-app-active" or .name == "mak-app-preview") | .weight'
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+    syncOptions:
+    - CreateNamespace=true
+    - RespectIgnoreDifferences=true
+    - PruneLast=true
 YAML
 }
 
@@ -268,6 +314,8 @@ spec:
         components:
           backend: true
           frontend: false
+        backendQueue:
+          enabled: ${var.route_via_backend_queue}
         secrets:
           existingSecret: ${var.bank_jwt_secret_name}
   destination:
