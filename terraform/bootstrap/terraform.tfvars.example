@@ -1,0 +1,5 @@
+aws_region  = "ap-northeast-2"
+aws_profile = "admin"
+prefix      = "side-project"
+create_acm  = true
+domain_name = "vche.cloud"

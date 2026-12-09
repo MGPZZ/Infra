@@ -1,0 +1,4 @@
+bucket  = "side-project-tfstate-564928162046"
+key     = "dev/05-argocd/terraform.tfstate"
+region  = "ap-northeast-2"
+profile = "admin"

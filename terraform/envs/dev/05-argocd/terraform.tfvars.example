@@ -1,0 +1,6 @@
+aws_region              = "ap-northeast-2"
+aws_profile             = "admin"
+state_bucket            = "side-project-tfstate-564928162046"
+environment             = "dev"
+gitops_target_revision  = "main"
+deploy_root_application = true

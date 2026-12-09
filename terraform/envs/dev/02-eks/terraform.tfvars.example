@@ -1,0 +1,6 @@
+aws_region      = "ap-northeast-2"
+aws_profile     = "admin"
+state_bucket    = "side-project-tfstate-564928162046"
+cluster_name    = "side-project-eks"
+cluster_version = "1.36"
+eks_admin_users = []

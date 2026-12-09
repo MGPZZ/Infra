@@ -1,0 +1,5 @@
+aws_region         = "ap-northeast-2"
+aws_profile        = "admin"
+state_bucket       = "side-project-tfstate-564928162046"
+cache_name         = "side-project-waiting-valkey"
+ssm_parameter_name = "/dev/waiting/valkey-endpoint"

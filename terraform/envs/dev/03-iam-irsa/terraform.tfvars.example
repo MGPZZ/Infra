@@ -1,0 +1,6 @@
+aws_region             = "ap-northeast-2"
+aws_profile            = "admin"
+state_bucket           = "side-project-tfstate-564928162046"
+name_prefix            = "side-project"
+secrets_manager_prefix = "side-project"
+ssm_prefix             = "/dev"
