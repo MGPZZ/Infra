@@ -1,4 +1,4 @@
-bucket  = "side-project-tfstate-564928162046"
+bucket  = "side-project-tfstate-<AWS_ACCOUNT_ID>"
 key     = "dev/04-cluster-addons/terraform.tfstate"
 region  = "ap-northeast-2"
-profile = "admin"
+# profile = "<YOUR_AWS_PROFILE>"

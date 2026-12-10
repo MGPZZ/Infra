@@ -1,4 +1,5 @@
-bucket  = "side-project-tfstate-564928162046"
+bucket  = "side-project-tfstate-<AWS_ACCOUNT_ID>"
 key     = "bootstrap/terraform.tfstate"
 region  = "ap-northeast-2"
-profile = "admin"
+# profile은 생략 시 AWS_PROFILE 환경변수를 사용합니다.
+# profile = "<YOUR_AWS_PROFILE>"

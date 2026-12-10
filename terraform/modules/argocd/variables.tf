@@ -27,3 +27,15 @@ variable "deploy_root_application" {
   type        = bool
   default     = true
 }
+
+variable "extra_value_files" {
+  description = "cluster.yaml 위에 추가로 덮어쓸 values 파일 목록"
+  type        = list(string)
+  default     = []
+}
+
+variable "cluster_values_override" {
+  description = "Root Application의 valuesObject로 동적 주입할 계정/도메인/IRSA 설정 맵"
+  type        = any
+  default     = {}
+}

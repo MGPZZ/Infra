@@ -5,9 +5,9 @@ variable "aws_region" {
 }
 
 variable "aws_profile" {
-  description = "로컬 AWS CLI 프로파일 이름 (CI 환경에서는 null 지정)"
+  description = "로컬 AWS CLI 프로파일 이름 (미지정 시 AWS_PROFILE 환경변수 또는 기본 자격 증명 사용)"
   type        = string
-  default     = "admin"
+  default     = null
 }
 
 variable "prefix" {
@@ -35,9 +35,9 @@ variable "create_acm" {
 }
 
 variable "domain_name" {
-  description = "ACM 인증서 발급 및 Route53 조회에 사용할 도메인 이름"
+  description = "ACM 인증서 발급 및 Route53 조회에 사용할 도메인 이름 (create_acm = true일 때 지정)"
   type        = string
-  default     = "vche.cloud"
+  default     = ""
 }
 
 variable "ecr_repositories" {

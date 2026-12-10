@@ -1,0 +1,8 @@
+# 각 개발자의 로컬 환경 공통 변수 (envs/dev/common.tfvars 로 복사 후 사용, .gitignore 대상)
+# 실행 예시: terraform plan -var-file=../common.tfvars
+# AWS 자격 증명은 터미널에서 `export AWS_PROFILE=<본인_프로파일>` 로 지정하는 방식을 권장합니다.
+
+aws_region   = "ap-northeast-2"
+state_bucket = "side-project-tfstate-<AWS_ACCOUNT_ID>"
+domain_name  = "<YOUR_DOMAIN>"
+# aws_profile = "<YOUR_AWS_PROFILE>"

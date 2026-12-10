@@ -32,7 +32,6 @@ variable "certificate_arn" {
 variable "domain_name" {
   description = "Route53 Alias 레코드를 연결할 도메인"
   type        = string
-  default     = "vche.cloud"
 }
 
 variable "enable_route53" {

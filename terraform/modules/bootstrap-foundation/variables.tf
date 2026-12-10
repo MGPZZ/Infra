@@ -47,7 +47,7 @@ variable "create_acm" {
 }
 
 variable "domain_name" {
-  description = "Root domain name for ACM certificate"
+  description = "Root domain name for ACM certificate (required when create_acm = true)"
   type        = string
-  default     = "vche.cloud"
+  default     = ""
 }

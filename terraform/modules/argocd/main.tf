@@ -132,11 +132,17 @@ resource "kubectl_manifest" "root_application" {
           repoURL        = var.gitops_repo_url
           targetRevision = var.gitops_target_revision
           path           = "argocd/cluster-apps"
-          helm = {
-            valueFiles = [
-              "$values/environments/${var.environment}/cluster.yaml"
-            ]
-          }
+          helm = merge(
+            {
+              valueFiles = concat(
+                ["$values/environments/${var.environment}/cluster.yaml"],
+                var.extra_value_files
+              )
+            },
+            length(var.cluster_values_override) > 0 ? {
+              valuesObject = var.cluster_values_override
+            } : {}
+          )
         },
         {
           repoURL        = var.gitops_repo_url
