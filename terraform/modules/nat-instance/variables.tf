@@ -31,8 +31,14 @@ variable "key_name" {
   default     = null
 }
 
+variable "enable_private_routes" {
+  description = "Whether to create default 0.0.0.0/0 and recovery probe routes in private_route_table_id"
+  type        = bool
+  default     = true
+}
+
 variable "private_route_table_id" {
-  description = "Optional Private Route Table ID to bind default 0.0.0.0/0 and recovery probe routes"
+  description = "Private Route Table ID to bind default 0.0.0.0/0 and recovery probe routes"
   type        = string
   default     = null
 }

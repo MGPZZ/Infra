@@ -86,7 +86,7 @@ resource "aws_eip_association" "nat_eip_assoc" {
 
 # AZ별 기본 Egress 경로 (NAT Controller가 장애 시 반대 AZ NAT ENI로 전환)
 resource "aws_route" "private_nat_default" {
-  count = var.private_route_table_id != null ? 1 : 0
+  count = var.enable_private_routes ? 1 : 0
 
   route_table_id         = var.private_route_table_id
   destination_cidr_block = "0.0.0.0/0"
@@ -99,7 +99,7 @@ resource "aws_route" "private_nat_default" {
 
 # Failback 검사용 고정 경로: 기본 경로를 우회해도 복구 검사는 원래 AZ의 NAT를 통과합니다.
 resource "aws_route" "nat_recovery_probe" {
-  for_each = var.private_route_table_id != null ? toset(var.recovery_probe_ips) : toset([])
+  for_each = var.enable_private_routes ? toset(var.recovery_probe_ips) : toset([])
 
   route_table_id         = var.private_route_table_id
   destination_cidr_block = "${each.value}/32"

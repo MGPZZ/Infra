@@ -19,7 +19,7 @@ resource "aws_vpc_endpoint" "interface" {
 
 # 선택 사항: S3 Gateway Endpoint (Private Route Table 경유 트래픽 비용 절감)
 resource "aws_vpc_endpoint" "s3_gateway" {
-  count = var.enable_s3_gateway && length(var.gateway_route_table_ids) > 0 ? 1 : 0
+  count = var.enable_s3_gateway ? 1 : 0
 
   vpc_id            = var.vpc_id
   service_name      = "com.amazonaws.${data.aws_region.current.name}.s3"
