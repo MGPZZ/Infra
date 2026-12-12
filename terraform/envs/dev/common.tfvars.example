@@ -6,3 +6,7 @@ aws_region   = "ap-northeast-2"
 state_bucket = "side-project-tfstate-<AWS_ACCOUNT_ID>"
 domain_name  = "<YOUR_DOMAIN>"
 # aws_profile = "<YOUR_AWS_PROFILE>"
+
+# Cloudflare DNS + Tunnel 사용 시 아래 두 옵션을 활성화하세요 (Route53 대신 Cloudflare 사용)
+# enable_route53           = false
+# enable_cloudflare_tunnel = true

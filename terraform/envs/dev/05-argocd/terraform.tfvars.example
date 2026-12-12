@@ -5,3 +5,5 @@ domain_name             = "<YOUR_DOMAIN>"
 environment             = "dev"
 gitops_target_revision  = "main"
 deploy_root_application = true
+# Cloudflare Tunnel + Access 사용 시 true로 설정하세요
+# enable_cloudflare_tunnel = true

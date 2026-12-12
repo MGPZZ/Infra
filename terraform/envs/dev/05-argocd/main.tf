@@ -64,6 +64,9 @@ locals {
       thanosRoleArn        = data.terraform_remote_state.iam_irsa.outputs.thanos_role_arn
       natControllerRoleArn = data.terraform_remote_state.iam_irsa.outputs.nat_controller_role_arn
     }
+    features = {
+      cloudflareTunnel = var.enable_cloudflare_tunnel
+    }
   }
 }
 

@@ -79,3 +79,9 @@ variable "extra_value_files" {
   type        = list(string)
   default     = []
 }
+
+variable "enable_cloudflare_tunnel" {
+  description = "Cloudflare Tunnel + Access로 운영 도구(Argo CD, Grafana, Prometheus, Alertmanager) 접근 분리 여부"
+  type        = bool
+  default     = false
+}
