@@ -173,6 +173,18 @@ module "eso_irsa" {
       sid       = "ReadSSMParameterPrefix"
       actions   = ["ssm:GetParameter", "ssm:GetParameters", "ssm:GetParametersByPath"]
       resources = ["arn:${data.aws_partition.current.partition}:ssm:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:parameter${var.ssm_prefix}/*"]
+    },
+    {
+      sid       = "DecryptSSMSecureString"
+      actions   = ["kms:Decrypt"]
+      resources = ["arn:${data.aws_partition.current.partition}:kms:${data.aws_region.current.name}:${data.aws_caller_identity.current.account_id}:key/*"]
+      condition = [
+        {
+          test     = "StringEquals"
+          variable = "kms:ViaService"
+          values   = ["ssm.${data.aws_region.current.name}.amazonaws.com"]
+        }
+      ]
     }
   ]
 }
