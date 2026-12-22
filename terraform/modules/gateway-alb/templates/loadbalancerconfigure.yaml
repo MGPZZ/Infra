@@ -1,0 +1,13 @@
+apiVersion: gateway.k8s.aws/v1beta1
+kind: LoadBalancerConfiguration
+metadata:
+  name: my-gateway-lbconfig
+  namespace: default
+spec:
+  loadBalancerName: "${alb_name}"
+  scheme: internet-facing
+  securityGroups:
+    - "${alb_security_group_name}"
+  listenerConfigurations:
+    - protocolPort: HTTPS:443
+      defaultCertificate: "${certificate_arn}"
