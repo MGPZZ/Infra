@@ -3,3 +3,8 @@ aws_region  = "ap-northeast-2"
 prefix      = "side-project"
 create_acm  = true
 domain_name = "<YOUR_DOMAIN>"
+
+# GitHub Actions OIDC (기본값으로 MGPZZ/App ECR 푸시 Role 자동 생성)
+# enable_github_oidc          = true
+# create_github_oidc_provider = true # 계정에 이미 token.actions.githubusercontent.com 공급자가 있으면 false
+# github_oidc_allowed_subs    = ["repo:MGPZZ@323197291/App@1352513422:*"]

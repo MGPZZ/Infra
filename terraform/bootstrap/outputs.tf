@@ -32,3 +32,14 @@ output "ecr_repository_arns" {
   description = "ECR 저장소별 ARN 맵"
   value       = { for name, repo in module.ecr : name => repo.repository_arn }
 }
+
+# terraform apply 후 출력되며, 팀원은 github_ecr_push_role_arn 값을 GitHub Environment 변수에 등록
+output "github_oidc_provider_arn" {
+  description = "GitHub Actions OIDC 공급자 ARN"
+  value       = var.enable_github_oidc ? module.github_oidc[0].oidc_provider_arn : null
+}
+
+output "github_ecr_push_role_arn" {
+  description = "GitHub Actions 환경 변수 AWS_ECR_PUSH_ROLE_ARN에 등록할 IAM Role ARN"
+  value       = var.enable_github_oidc ? module.github_oidc[0].ecr_push_role_arn : null
+}
