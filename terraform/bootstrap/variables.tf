@@ -72,3 +72,31 @@ variable "ecr_repositories" {
     "backend-queue"                  = { image_tag_mutability = "MUTABLE" }
   }
 }
+
+# ---------------------------------------------------------------------------
+# GitHub Actions OIDC 설정 (AWS 계정별 ECR 이미지 푸시 인증)
+# 기본 allowed_subs는 MGPZZ/App의 immutable subject 형식을 사용
+# ---------------------------------------------------------------------------
+variable "enable_github_oidc" {
+  description = "GitHub Actions ECR 푸시용 OIDC 공급자 및 IAM Role 관리 여부"
+  type        = bool
+  default     = true
+}
+
+variable "create_github_oidc_provider" {
+  description = "GitHub Actions OIDC 공급자 신규 생성 여부 (계정에 이미 존재하면 false로 설정)"
+  type        = bool
+  default     = true
+}
+
+variable "github_oidc_role_name" {
+  description = "GitHub Actions ECR 푸시용 IAM Role 이름"
+  type        = string
+  default     = "github-actions-ecr-push-role"
+}
+
+variable "github_oidc_allowed_subs" {
+  description = "허용할 GitHub OIDC sub 클레임 목록 (기본값은 공용 MGPZZ/App immutable subject이며 필요 시 terraform.tfvars에서 재정의)"
+  type        = list(string)
+  default     = ["repo:MGPZZ@323197291/App@1352513422:*"]
+}
