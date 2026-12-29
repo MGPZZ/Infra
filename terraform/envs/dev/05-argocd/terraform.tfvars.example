@@ -1,0 +1,9 @@
+aws_region              = "ap-northeast-2"
+# aws_profile은 생략 시 AWS_PROFILE 환경변수를 사용합니다.
+state_bucket            = "side-project-tfstate-<AWS_ACCOUNT_ID>"
+domain_name             = "<YOUR_DOMAIN>"
+environment             = "dev"
+gitops_target_revision  = "main"
+deploy_root_application = true
+# Cloudflare Tunnel + Access 사용 시 true로 설정하세요
+# enable_cloudflare_tunnel = true
