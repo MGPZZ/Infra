@@ -14,8 +14,9 @@ module "eks" {
   enable_cluster_creator_admin_permissions = true
   enable_irsa                              = true
 
-  # CloudWatch 자동 로그 전송 비활성화 (비용 절감)
-  cluster_enabled_log_types = []
+  # CloudWatch 자동 로그 전송 및 빈 로그 그룹 생성 비활성화 (비용 절감)
+  cluster_enabled_log_types   = []
+  create_cloudwatch_log_group = false
   cluster_addons = {
     coredns = {
       resolve_conflicts_on_create = "OVERWRITE"
@@ -105,8 +106,14 @@ module "eks" {
     }
   }
 
-  eks_managed_node_group_defaults = var.node_group_defaults
-  eks_managed_node_groups         = var.node_groups
+  # 관리형 노드 그룹 기본값: 유료 EC2 세부 모니터링(1분 단위) 비활성화
+  eks_managed_node_group_defaults = merge(
+    {
+      enable_monitoring = false
+    },
+    var.node_group_defaults
+  )
+  eks_managed_node_groups = var.node_groups
 
   access_entries = {
     for arn in var.admin_users : arn => {
